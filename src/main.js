@@ -1,4 +1,41 @@
 import Chart from "chart.js/auto";
+import { error, success } from "@pnotify/core";
+import "@pnotify/core/dist/PNotify.css";
+import "@pnotify/core/dist/BrightTheme.css";
+
+const keys = ["w", "a", "s", "d", "q", "e"];
+let currentKeyIndex = 0;
+const title = document.querySelector("#title");
+const status = document.querySelector("#status");
+const keyElement = document.querySelector("#key");
+const restart = document.querySelector("#restart");
+
+const setRandomKey = function () {
+  currentKeyIndex = Math.floor(Math.random() * keys.length);
+  keyElement.textContent = keys[currentKeyIndex];
+};
+
+function startGame() {
+  status.textContent =
+    "Game started! Press any key that pops up on the screen! ";
+  setRandomKey();
+}
+restart.addEventListener("click", () => startGame());
+
+document.addEventListener("keydown", (e) => {
+  let currentKey = keys[currentKeyIndex];
+  if (!keyElement.textContent) return;
+  if (e.key === currentKey) {
+    success({
+      text: "Correct!",
+    });
+    setRandomKey();
+  } else {
+    error({
+      text: "Oops! Try again!",
+    });
+  }
+});
 
 const chartData = {
   labels: [
